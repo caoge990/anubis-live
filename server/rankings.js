@@ -136,11 +136,23 @@ async function fetchJson(fetchImpl, url, timeoutMs) {
     headers: { accept: 'application/json', 'user-agent': 'AnubisLive/1.0 ranking' },
     signal: AbortSignal.timeout(timeoutMs),
   });
-  if (!response.ok) throw new Error(`HTTP ${response.status} ${url}`);
+  if (!response.ok) {
+    const error = new Error(`HTTP ${response.status} ${url}`);
+    error.status = response.status;
+    const retryAfter = Number(response.headers.get("retry-after"));
+    if (Number.isFinite(retryAfter) && retryAfter > 0) {
+      error.retryAfterMs = Math.min(retryAfter * 1000, 15000);
+    }
+    throw error;
+  }
   return response.json();
 }
 
-async function fetchChainTotals(kind, names, { fetchImpl, concurrency, timeoutMs, logger }) {
+async function fetchChainTotals(
+  kind,
+  names,
+  { fetchImpl, concurrency, timeoutMs, attempts, retryBaseMs, logger },
+) {
   const results = new Map();
   const failures = [];
   let cursor = 0;
@@ -154,7 +166,7 @@ async function fetchChainTotals(kind, names, { fetchImpl, concurrency, timeoutMs
         `${API}/overview/${kind}/${encodeURIComponent(name)}` +
         '?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true';
       let lastError = null;
-      for (let attempt = 0; attempt < 3; attempt += 1) {
+      for (let attempt = 0; attempt < attempts; attempt += 1) {
         try {
           const data = await fetchJson(fetchImpl, url, timeoutMs);
           results.set(name, {
@@ -166,7 +178,11 @@ async function fetchChainTotals(kind, names, { fetchImpl, concurrency, timeoutMs
           break;
         } catch (error) {
           lastError = error;
-          if (attempt < 2) await sleep(600 * (attempt + 1));
+          if (attempt < attempts - 1) {
+            const exponential = Math.min(8000, retryBaseMs * 2 ** attempt);
+            const jitter = Math.floor(Math.random() * 300);
+            await sleep(Math.max(lastError.retryAfterMs || 0, exponential + jitter));
+          }
         }
       }
       if (lastError) failures.push({ name, error: lastError.message });
@@ -204,6 +220,8 @@ export async function fetchRankingsData({
   fetchImpl = globalThis.fetch,
   concurrency = 6,
   timeoutMs = 25000,
+  attempts = 5,
+  retryBaseMs = 800,
   topCount = TOP_COUNT,
   logger = console,
 } = {}) {
@@ -237,12 +255,16 @@ export async function fetchRankingsData({
     fetchImpl,
     concurrency,
     timeoutMs,
+    attempts,
+    retryBaseMs,
     logger,
   });
   const feeTotals = await fetchChainTotals('fees', feeNames, {
     fetchImpl,
     concurrency,
     timeoutMs,
+    attempts,
+    retryBaseMs,
     logger,
   });
 
@@ -303,6 +325,8 @@ export class RankingService {
     maxCacheAgeMs = 45 * 60 * 1000,
     concurrency = 6,
     timeoutMs = 25000,
+    attempts = 5,
+    retryBaseMs = 800,
   }) {
     this.cacheFile = cacheFile;
     this.logger = logger;
@@ -311,6 +335,8 @@ export class RankingService {
     this.maxCacheAgeMs = maxCacheAgeMs;
     this.concurrency = concurrency;
     this.timeoutMs = timeoutMs;
+    this.attempts = attempts;
+    this.retryBaseMs = retryBaseMs;
     this.data = null;
     this.generatedAtMs = 0;
     this.refreshing = null;
@@ -370,6 +396,8 @@ export class RankingService {
           fetchImpl: this.fetchImpl,
           concurrency: this.concurrency,
           timeoutMs: this.timeoutMs,
+          attempts: this.attempts,
+          retryBaseMs: this.retryBaseMs,
           logger: this.logger,
         });
         this.data = data;

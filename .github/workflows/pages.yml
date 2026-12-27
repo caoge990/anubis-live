@@ -25,6 +25,12 @@ jobs:
     env:
       PAGES_BASE_PATH: /${{ github.event.repository.name }}/
       PAGES_REPO_URL: https://github.com/${{ github.repository }}
+      # DeFiLlama asks every chain for separate totals; stay below its rate limits
+      # on shared GitHub-hosted runner IPs and retry transient 429s / timeouts.
+      ANUBIS_LIVE_RANKINGS_CONCURRENCY: "3"
+      ANUBIS_LIVE_RANKINGS_TIMEOUT_MS: "45000"
+      ANUBIS_LIVE_RANKINGS_ATTEMPTS: "5"
+      ANUBIS_LIVE_RANKINGS_RETRY_BASE_MS: "1200"
     steps:
       - name: Checkout
         uses: actions/checkout@v4
