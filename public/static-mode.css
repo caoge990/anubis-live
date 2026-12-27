@@ -1,0 +1,141 @@
+/* Styles used only by the GitHub Pages static export. */
+
+.static-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 12px;
+  padding: 8px 16px;
+  border-bottom: 1px solid rgba(110, 200, 255, 0.2);
+  background: #071426;
+  color: #9bbcd4;
+  font-family: var(--sans, "Segoe UI", sans-serif);
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.static-banner strong {
+  color: var(--gold-bright, #9df8ff);
+  font-family: var(--mono, monospace);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.static-banner .static-banner-time {
+  color: var(--text-soft, #b2d3e8);
+  font-family: var(--mono, monospace);
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+
+.static-banner .static-banner-note {
+  color: #7f9dbc;
+}
+
+.static-banner a {
+  color: var(--gold-bright, #9df8ff);
+  text-decoration: none;
+  border-bottom: 1px dashed currentColor;
+  white-space: nowrap;
+}
+
+.static-banner a:hover {
+  text-decoration: none;
+  border-bottom-style: solid;
+}
+
+html[data-theme="light"] .static-banner {
+  border-bottom-color: var(--line);
+  background: #fbf8f1;
+  color: var(--muted);
+  box-shadow: none;
+}
+
+html[data-theme="light"] .static-banner strong {
+  color: var(--gold-bright);
+  text-shadow: none;
+}
+
+html[data-theme="light"] .static-banner .static-banner-time {
+  color: var(--text-soft);
+}
+
+html[data-theme="light"] .static-banner .static-banner-note {
+  color: var(--faint);
+}
+
+html[data-theme="light"] .static-banner a {
+  color: var(--gold-bright);
+}
+
+html[data-theme="tech"] .static-banner {
+  border-bottom-color: var(--tech-border, rgba(94, 204, 255, 0.18));
+  background: rgba(2, 13, 26, 0.94);
+  box-shadow: inset 0 -1px 0 rgba(67, 232, 247, 0.08);
+}
+
+html[data-theme="tech"] .static-banner strong {
+  color: var(--tech-cyan-bright, #a4f8ff);
+  text-shadow: 0 0 12px rgba(67, 232, 247, 0.28);
+}
+
+html[data-theme="tech"] .static-banner .static-banner-time {
+  color: var(--text-soft, #b2d3e8);
+}
+
+body.m-app .static-banner {
+  gap: 2px 8px;
+  padding: 7px 12px;
+  border-bottom-color: var(--m-line, rgba(110, 200, 255, 0.2));
+  background: var(--m-panel-soft, #071426);
+  color: var(--m-muted, #9bbcd4);
+  font-family: var(--m-mono, monospace);
+  font-size: 9px;
+}
+
+body.m-app .static-banner strong {
+  color: var(--m-gold-bright, #9df8ff);
+  font-family: var(--m-mono, monospace);
+  font-size: 8.5px;
+}
+
+body.m-app .static-banner .static-banner-time {
+  color: var(--m-text-soft, #b2d3e8);
+  font-family: var(--m-mono, monospace);
+  font-size: 8.5px;
+}
+
+body.m-app .static-banner .static-banner-note {
+  color: var(--m-faint, #7f9dbc);
+}
+
+body.m-app .static-banner a {
+  color: var(--m-gold-bright, #9df8ff);
+}
+
+html[data-theme="tech"] body.m-app .static-banner {
+  border-bottom-color: var(--tech-border, rgba(94, 204, 255, 0.18));
+  background: rgba(2, 13, 26, 0.94);
+}
+
+/* Static pages use polling but do not auto-refresh after the snapshot is loaded. */
+.status-static {
+  color: var(--blue, var(--m-blue, #6ab8ff));
+  border-color: rgba(86, 166, 255, 0.36);
+  background: rgba(67, 148, 255, 0.11);
+}
+
+.status-static .status-dot {
+  animation: none;
+  box-shadow: 0 0 0 3px rgba(84, 169, 255, 0.09);
+}
+
+html[data-theme="light"] .status-static {
+  color: var(--blue, var(--m-blue, #206bad));
+  border-color: rgba(32, 107, 173, 0.3);
+  background: rgba(32, 107, 173, 0.08);
+}

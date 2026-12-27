@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="tech">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#030711" />
+    <meta
+      name="description"
+      content="Anubis Live 手机版：聚焦 Anubis 链上数据与 RocketSwap 核心主池，实时展示 AiLGNS、LGNS 等代币价格、成交额与流动性。"
+    />
+    <title>Anubis Live · 手机版</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script src="/theme-init.js"></script>
+    <link rel="stylesheet" href="/mobile.css" />
+    <link rel="stylesheet" href="/rankings.css" />
+    <link rel="stylesheet" href="/theme-light.css" />
+    <link rel="stylesheet" href="/theme-tech.css" />
+  </head>
+  <body class="m-app">
+    <div id="m-loader" class="m-loader" role="status" aria-live="polite">
+      <div class="m-loader-card">
+        <div class="m-brand-mark m-brand-mark-large" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img">
+            <defs>
+              <linearGradient id="m-loader-gold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f7d79a" />
+                <stop offset="1" stop-color="#d89b3c" />
+              </linearGradient>
+            </defs>
+            <path d="M24 3 42 13v22L24 45 6 35V13z" fill="none" stroke="url(#m-loader-gold)" stroke-width="1.6" />
+            <path d="M14 31 24 13l10 18" fill="none" stroke="url(#m-loader-gold)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="24" cy="31" r="2.4" fill="#f0be69" />
+          </svg>
+        </div>
+        <p class="m-eyebrow">ANUBIS MAINNET · CHAIN ID 6714</p>
+        <h1>正在读取链上数据</h1>
+        <p id="m-loader-label" class="m-loader-label">连接 Anubis RPC…</p>
+        <div class="m-loader-track"><span id="m-loader-bar"></span></div>
+        <div class="m-loader-meta">
+          <span id="m-loader-percent">0%</span>
+          <span>首次启动会回填 24h 主池历史</span>
+        </div>
+      </div>
+    </div>
+
+    <header class="m-topbar">
+      <div class="m-topbar-inner">
+        <a class="m-brand" href="/" aria-label="Anubis Live">
+          <span class="m-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="img">
+              <defs>
+                <linearGradient id="m-brand-gold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#f7d79a" />
+                  <stop offset="1" stop-color="#d89b3c" />
+                </linearGradient>
+              </defs>
+              <path d="M24 3 42 13v22L24 45 6 35V13z" fill="none" stroke="url(#m-brand-gold)" stroke-width="1.6" />
+              <path d="M14 31 24 13l10 18" fill="none" stroke="url(#m-brand-gold)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="24" cy="31" r="2.4" fill="#f0be69" />
+            </svg>
+          </span>
+          <span class="m-brand-copy">
+            <strong>ANUBIS</strong>
+            <span>MOBILE MONITOR</span>
+          </span>
+        </a>
+        <div class="m-top-actions">
+          <span id="m-status-pill" class="status-pill status-connecting">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="m-status-text">连接中</span>
+          </span>
+          <button id="m-theme-toggle" class="m-icon-btn" type="button" data-theme-toggle="compact" aria-label="切换为亮色界面" title="切换为亮色界面">◈</button>
+          <button id="m-refresh-btn" class="m-icon-btn" type="button" aria-label="立即刷新" title="立即刷新">⟳</button>
+        </div>
+      </div>
+      <div class="m-subbar">
+        <span id="m-last-update">等待数据…</span>
+        <a class="m-desktop-link" href="/?desktop=1">桌面版 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div id="m-warmbar" class="m-warmbar" hidden>
+        <div class="m-warmbar-inner">
+          <span id="m-warmbar-label">同步中…</span>
+          <div class="m-warmbar-track"><span id="m-warmbar-fill"></span></div>
+          <span id="m-warmbar-percent">0%</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="m-page">
+      <section class="m-intro">
+        <p class="m-eyebrow">REAL-TIME ON-CHAIN MONITOR</p>
+        <h1>链上数据与代币监控</h1>
+        <p>主网实时数据 · RocketSwap 核心主池 · 手机版</p>
+      </section>
+
+      <section class="m-section" aria-labelledby="m-chain-title">
+        <header class="m-section-head">
+          <div>
+            <span class="m-kicker">CHAIN DATA</span>
+            <h2 id="m-chain-title">链上数据</h2>
+          </div>
+          <span id="m-chain-note" class="m-section-note">实时采样</span>
+        </header>
+
+        <article class="m-chain-card">
+          <div class="m-chain-topline">
+            <div class="m-chain-primary">
+              <div class="m-label">实时 TPS</div>
+              <div class="m-tps-value"><span id="m-tps">—</span><small>tx/s</small></div>
+            </div>
+            <div class="m-chain-block">
+              <div class="m-label">区块高度</div>
+              <div id="m-block" class="m-block-value">—</div>
+              <div id="m-block-sub" class="m-block-sub">—</div>
+            </div>
+          </div>
+          <div class="m-seg" id="m-chain-tabs" role="tablist" aria-label="链上脉搏指标">
+            <button type="button" role="tab" data-chain-tab="tps" class="active" aria-selected="true">TPS</button>
+            <button type="button" role="tab" data-chain-tab="gas" aria-selected="false">Gas 利用率</button>
+            <button type="button" role="tab" data-chain-tab="blockTime" aria-selected="false">出块间隔</button>
+          </div>
+          <div id="m-chain-chart" class="m-chart">
+            <div class="m-chart-empty">正在采集链上样本…</div>
+          </div>
+          <div class="m-chart-foot">
+            <span id="m-chain-foot">TPS · 20 块滚动平均</span>
+            <span id="m-chain-range"></span>
+          </div>
+        </article>
+        <div id="m-chain-metrics" class="m-metric-grid"></div>
+      </section>
+
+      <section id="rankings-root" class="ranking-section ranking-section-mobile" aria-label="Anubis 公链排名"></section>
+
+      <section class="m-section" aria-labelledby="m-tokens-title">
+        <header class="m-section-head">
+          <div>
+            <span class="m-kicker">TOKEN MONITOR</span>
+            <h2 id="m-tokens-title">代币监控</h2>
+          </div>
+          <span class="m-section-note">核心主池 AiLGNS · LGNS</span>
+        </header>
+        <div id="m-featured" class="m-featured"></div>
+        <div class="m-other-head">
+          <div>
+            <span class="m-kicker">OTHER POOLS</span>
+            <h3>其他主池</h3>
+          </div>
+          <span>点击查看详情</span>
+        </div>
+        <div id="m-others" class="m-others"></div>
+      </section>
+
+      <section class="m-note-card">
+        <h3>数据说明</h3>
+        <p>价格与成交额来自 RocketSwap V2 主池链上储备与 Swap / Sync 事件；链上统计来自 Anubis 浏览器 API。24h 成交额为所选主池口径，不构成投资建议。</p>
+      </section>
+    </main>
+
+    <footer class="m-footer">
+      <span>Anubis Live · 手机版</span>
+      <a href="https://anubisscan.io" target="_blank" rel="noopener noreferrer">AnubisScan <span aria-hidden="true">↗</span></a>
+    </footer>
+
+    <div id="m-sheet" class="m-sheet" hidden aria-hidden="true">
+      <div class="m-sheet-backdrop" data-close-sheet></div>
+      <section class="m-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="m-sheet-title">
+        <div class="m-sheet-grabber" aria-hidden="true"></div>
+        <header class="m-sheet-head">
+          <div class="m-sheet-id">
+            <span id="m-sheet-icon" class="m-token-icon"></span>
+            <div>
+              <h2 id="m-sheet-title">—</h2>
+              <p id="m-sheet-subtitle"></p>
+            </div>
+          </div>
+          <button id="m-sheet-close" class="m-icon-btn" type="button" aria-label="关闭详情">×</button>
+        </header>
+        <div id="m-sheet-body" class="m-sheet-body"></div>
+      </section>
+    </div>
+
+    <div id="m-toast" class="m-toast" role="status" aria-live="polite"></div>
+    <noscript>
+      <div class="m-noscript">此面板需要启用 JavaScript 才能读取实时数据。</div>
+    </noscript>
+    <script src="/format.js" defer></script>
+    <script src="/theme.js" defer></script>
+    <script src="/rankings-ui.js" defer></script>
+    <script src="/mobile.js" defer></script>
+  </body>
+</html>

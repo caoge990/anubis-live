@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="tech">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#030711" />
+    <meta
+      name="description"
+      content="Anubis Chain 实时链上数据面板：TPS、Gas、区块、RocketSwap 主池流动性、成交额与 LGNS / AiLGNS / gLGNS / fLGNS / GD / RM 实时价格。"
+    />
+    <title>Anubis Live · 链上实时脉搏</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script src="/theme-init.js"></script>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/rankings.css" />
+    <link rel="stylesheet" href="/theme-light.css" />
+    <link rel="stylesheet" href="/theme-tech.css" />
+  </head>
+  <body>
+    <div id="loader" class="loader" role="status" aria-live="polite">
+      <div class="loader-card">
+        <div class="brand-mark brand-mark-large" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img">
+            <defs>
+              <linearGradient id="loader-gold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f7d79a" />
+                <stop offset="1" stop-color="#d89b3c" />
+              </linearGradient>
+            </defs>
+            <path d="M24 3 42 13v22L24 45 6 35V13z" fill="none" stroke="url(#loader-gold)" stroke-width="1.6" />
+            <path d="M14 31 24 13l10 18" fill="none" stroke="url(#loader-gold)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="24" cy="31" r="2.4" fill="#f0be69" />
+            <path d="M6 35 24 45l18-10" fill="none" stroke="rgba(240,190,105,.35)" stroke-width="1" />
+          </svg>
+        </div>
+        <p class="eyebrow">ANUBIS MAINNET · CHAIN ID 6714</p>
+        <h1>正在读取链上脉搏</h1>
+        <p id="loader-label" class="loader-label">连接 Anubis RPC…</p>
+        <div class="loader-track"><span id="loader-bar"></span></div>
+        <div class="loader-meta">
+          <span id="loader-percent">0%</span>
+          <span>首次启动会回填 24 小时主池历史</span>
+        </div>
+      </div>
+    </div>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="/" aria-label="Anubis Live 首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="img">
+              <defs>
+                <linearGradient id="brand-gold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#f7d79a" />
+                  <stop offset="1" stop-color="#d89b3c" />
+                </linearGradient>
+              </defs>
+              <path d="M24 3 42 13v22L24 45 6 35V13z" fill="none" stroke="url(#brand-gold)" stroke-width="1.6" />
+              <path d="M14 31 24 13l10 18" fill="none" stroke="url(#brand-gold)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="24" cy="31" r="2.4" fill="#f0be69" />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>ANUBIS</strong>
+            <span>ONCHAIN PULSE</span>
+          </span>
+        </a>
+        <div class="top-actions">
+          <button id="theme-toggle" class="btn theme-toggle" type="button" data-theme-toggle="full" aria-label="切换为亮色界面" title="切换为亮色界面">◈ 科技</button>
+          <a class="top-link view-link" href="/mobile">手机版</a>
+          <a class="top-link" href="https://anubisscan.io" target="_blank" rel="noopener noreferrer">
+            AnubisScan <span aria-hidden="true">↗</span>
+          </a>
+          <div class="status-block">
+            <span id="status-pill" class="status-pill status-connecting">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="status-text">连接中</span>
+            </span>
+            <span id="last-update" class="last-update">等待数据…</span>
+          </div>
+          <button id="pause-btn" class="btn" type="button" aria-pressed="false">暂停</button>
+          <button id="refresh-btn" class="btn btn-icon" type="button" title="立即刷新" aria-label="立即刷新">⟳</button>
+        </div>
+      </div>
+      <div id="warmbar" class="warmbar" hidden>
+        <div class="warmbar-inner">
+          <span id="warmbar-label">同步中…</span>
+          <div class="warmbar-track"><span id="warmbar-fill"></span></div>
+          <span id="warmbar-percent">0%</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="page-head">
+        <div>
+          <p class="eyebrow">REAL-TIME ON-CHAIN INTELLIGENCE</p>
+          <h1>Anubis 链上实时脉搏</h1>
+          <p class="page-sub">主网运行数据与 RocketSwap 主池，重点展示 AiLGNS 与 LGNS 的实时价格、成交额和流动性。</p>
+        </div>
+        <div class="page-head-meta">
+          <span class="chip">只读 · 不连接钱包</span>
+          <span class="chip chip-quiet">本地服务 · 自动刷新</span>
+        </div>
+      </section>
+
+      <section id="kpis" class="kpi-grid" aria-label="链上核心指标"></section>
+      <section id="substats" class="substats" aria-label="链上补充指标"></section>
+
+      <section id="rankings-root" class="ranking-section" aria-label="Anubis 公链排名"></section>
+
+      <section class="tokens-section" id="tokens-section">
+        <header class="section-head">
+          <div>
+            <span class="panel-kicker">PRIMARY POOLS · ROCKETSWAP V2</span>
+            <h2>代币主池监控</h2>
+            <p>重点展示 AiLGNS 与 LGNS 主池的实时价格；其余代币以紧凑卡片展示。</p>
+          </div>
+          <div class="section-meta">
+            <span class="chip">核心主池 · AiLGNS / LGNS</span>
+          </div>
+        </header>
+        <div id="pool-summary" class="pool-summary"></div>
+        <div id="featured-tokens" class="featured-tokens"></div>
+        <div class="compact-tokens-head">
+          <div class="compact-tokens-title">
+            <span class="panel-kicker">OTHER PRIMARY POOLS</span>
+            <h3>其他主池</h3>
+          </div>
+          <span class="compact-tokens-hint">点击卡片查看完整走势与池子储备</span>
+        </div>
+        <div id="token-grid" class="token-grid token-grid-compact"></div>
+      </section>
+
+      <section class="grid chart-row">
+        <article class="panel chart-panel">
+          <header class="panel-head">
+            <div class="panel-title">
+              <span class="panel-kicker">LIVE CHAIN PULSE</span>
+              <h2>实时链上脉搏</h2>
+              <p>区块级实时采样，图表随时间自动推进</p>
+            </div>
+            <div class="seg-control" id="chain-tabs" role="tablist" aria-label="链上脉搏指标">
+              <button type="button" role="tab" aria-selected="true" data-chain-tab="tps" class="active">TPS</button>
+              <button type="button" role="tab" aria-selected="false" data-chain-tab="gas">Gas 利用率</button>
+              <button type="button" role="tab" aria-selected="false" data-chain-tab="blockTime">出块间隔</button>
+            </div>
+          </header>
+          <div id="chain-chart" class="chart">
+            <div class="chart-empty">正在采集链上样本…</div>
+          </div>
+          <footer class="chart-foot">
+            <span id="chain-chart-note">TPS · 20 块滚动平均</span>
+            <span id="chain-chart-range"></span>
+          </footer>
+        </article>
+
+        <article class="panel chart-panel">
+          <header class="panel-head">
+            <div class="panel-title">
+              <span class="panel-kicker">NETWORK ACTIVITY</span>
+              <h2>网络活跃度 · 近 30 天</h2>
+              <p>每日链上交易笔数</p>
+            </div>
+            <div class="panel-aside">
+              <span class="panel-aside-label">30 日合计</span>
+              <strong id="daily-total">—</strong>
+            </div>
+          </header>
+          <div id="daily-chart" class="chart">
+            <div class="chart-empty">读取每日交易数据…</div>
+          </div>
+          <footer class="chart-foot">
+            <span>数据：AnubisScan（Blockscout API）</span>
+            <span id="daily-note"></span>
+          </footer>
+        </article>
+      </section>
+
+      <section class="grid live-row">
+        <article class="panel">
+          <header class="panel-head compact">
+            <div class="panel-title">
+              <span class="panel-kicker">LATEST BLOCKS</span>
+              <h2>最新区块</h2>
+            </div>
+            <span id="blocks-note" class="panel-note">等待数据…</span>
+          </header>
+          <div class="table-wrap">
+            <table class="blocks-table">
+              <thead>
+                <tr>
+                  <th>区块</th>
+                  <th>时间</th>
+                  <th class="num">交易数</th>
+                  <th class="num">Gas 使用率</th>
+                </tr>
+              </thead>
+              <tbody id="blocks-body">
+                <tr><td colspan="4" class="empty-cell">正在读取区块…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel">
+          <header class="panel-head compact">
+            <div class="panel-title">
+              <span class="panel-kicker">LATEST TRANSACTIONS</span>
+              <h2>最新交易</h2>
+            </div>
+            <span id="tx-note" class="panel-note">等待数据…</span>
+          </header>
+          <div id="tx-list" class="tx-list">
+            <div class="empty-cell">正在读取交易…</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel methodology">
+        <header class="method-head">
+          <span class="panel-kicker">DATA &amp; METHODOLOGY</span>
+          <h2>数据来源与计算口径</h2>
+          <p>所有价格与成交额均为链上原始数据推导，浏览器统计用于链级指标。页面不托管任何资产，也不发起交易。</p>
+        </header>
+        <div class="method-grid">
+          <div class="method-card">
+            <span class="method-index">01</span>
+            <h3>价格</h3>
+            <p>取每个代币流动性最深的 RocketSwap V2 稳定币主池，按 <code>报价储备 ÷ 代币储备</code> 计算；DAI / USDT 按浏览器汇率折算为 USD。</p>
+          </div>
+          <div class="method-card">
+            <span class="method-index">02</span>
+            <h3>24h 成交额</h3>
+            <p>逐块读取主池 <code>Swap</code> 事件，累计 24 小时内报价资产一侧的流入与流出金额，每 10 秒增量扫描新块。</p>
+          </div>
+          <div class="method-card">
+            <span class="method-index">03</span>
+            <h3>底池与流动性</h3>
+            <p>底池数据来自主池 <code>getReserves()</code> 实时储备；流动性按稳定币侧储备的两倍估算，价格曲线取自 <code>Sync</code> 事件。</p>
+          </div>
+          <div class="method-card">
+            <span class="method-index">04</span>
+            <h3>链级指标</h3>
+            <p>区块、TPS、Gas 利用率直接读取 Anubis RPC；总交易、地址数与 30 日活跃度来自 AnubisScan 的 Blockscout API。</p>
+          </div>
+        </div>
+        <div class="source-links">
+          <a href="https://anubisscan.io" target="_blank" rel="noopener noreferrer">AnubisScan <span>↗</span></a>
+          <a href="https://browser.anubispace.org/api/v2/stats" target="_blank" rel="noopener noreferrer">Blockscout API <span>↗</span></a>
+          <a id="method-rpc-link" href="https://rpc2.anubispace.org" target="_blank" rel="noopener noreferrer">Anubis RPC <span>↗</span></a>
+          <a href="https://defillama.com/protocol/rocketswap-anubis" target="_blank" rel="noopener noreferrer">RocketSwap TVL（DeFiLlama） <span>↗</span></a>
+        </div>
+        <p class="method-warning">
+          <strong>风险提示：</strong>价格来自链上主池瞬时储备，低流动性或强控盘代币可能出现大幅偏差；24h 成交额仅统计所列主池，不是全网成交量。本页面仅提供数据展示，不构成投资建议。
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Anubis Live · 本地只读实时监控</span>
+      <span id="footer-meta">等待数据</span>
+    </footer>
+
+    <dialog id="token-dialog" class="dialog" aria-labelledby="dlg-title">
+      <div class="dialog-card">
+        <header class="dlg-head">
+          <div class="dlg-identity">
+            <span class="token-icon token-icon-large" id="dlg-icon"></span>
+            <div>
+              <p class="eyebrow">TOKEN DETAIL</p>
+              <h2 id="dlg-title">—</h2>
+              <p id="dlg-subtitle" class="dlg-subtitle"></p>
+            </div>
+          </div>
+          <button id="dlg-close" class="icon-btn" type="button" aria-label="关闭详情">×</button>
+        </header>
+        <section id="dlg-stats" class="dlg-stats"></section>
+        <section class="dlg-chart-section">
+          <div class="dlg-chart-head">
+            <div>
+              <h3>主池价格走势</h3>
+              <p id="dlg-chart-note">来自主池成交价</p>
+            </div>
+            <div class="seg-control" id="dlg-ranges" role="tablist" aria-label="价格时间范围">
+              <button type="button" role="tab" aria-selected="false" data-range="1h">1H</button>
+              <button type="button" role="tab" aria-selected="false" data-range="6h">6H</button>
+              <button type="button" role="tab" aria-selected="true" data-range="24h" class="active">24H</button>
+            </div>
+          </div>
+          <div id="dlg-chart" class="chart chart-detail">
+            <div class="chart-empty">正在读取历史…</div>
+          </div>
+        </section>
+        <section id="dlg-pool" class="dlg-pool"></section>
+        <footer class="dlg-actions">
+          <a id="dlg-explorer" href="#" target="_blank" rel="noopener noreferrer">在 AnubisScan 查看代币 <span>↗</span></a>
+          <a id="dlg-pair" href="#" target="_blank" rel="noopener noreferrer">查看主池合约 <span>↗</span></a>
+        </footer>
+      </div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <noscript>
+      <div class="noscript">此面板需要启用 JavaScript 才能读取实时数据。</div>
+    </noscript>
+    <script src="/format.js" defer></script>
+    <script src="/theme.js" defer></script>
+    <script src="/rankings-ui.js" defer></script>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

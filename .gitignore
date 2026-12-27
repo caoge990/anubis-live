@@ -1,0 +1,7 @@
+data/cache.json
+data/*.tmp
+.tmp/
+logs/
+tools/tunnelmole-home/
+tools/tunnelmole-client/node_modules/
+dist/

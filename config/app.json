@@ -1,0 +1,124 @@
+{
+  "chain": {
+    "id": 6714,
+    "name": "Anubis",
+    "nativeSymbol": "DAI",
+    "rpcUrls": [
+      "https://rpc2.anubispace.org",
+      "https://rpc.anubispace.org",
+      "https://zjgame.web3origin.com/bondrpc"
+    ],
+    "explorer": "https://anubisscan.io",
+    "blockscoutApi": "https://browser.anubispace.org/api/v2",
+    "tvlApi": "https://api.llama.fi/protocol/rocketswap-anubis"
+  },
+  "dex": {
+    "name": "RocketSwap V2",
+    "factory": "0xaf6f4e641c86a25518509bc840051a8652af598a",
+    "router": "0x3E412E02B6157fBE80b6C6697f3Ce1142E629019"
+  },
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8787
+  },
+  "poll": {
+    "fastMs": 10000,
+    "slowMs": 20000,
+    "metaMs": 300000,
+    "dailyTxMs": 3600000,
+    "tvlMs": 300000,
+    "cacheMs": 60000,
+    "chainHistoryMs": 30000,
+    "tokenHistoryMs": 60000,
+    "httpTimeoutMs": 20000,
+    "logTimeoutMs": 60000,
+    "maxLogRange": 5000,
+    "logConcurrency": 3,
+    "backfillPoolConcurrency": 2,
+    "resumeMaxAgeMs": 21600000
+  },
+  "quotes": {
+    "DAI": {
+      "address": "0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14",
+      "decimals": 18
+    },
+    "USDT": {
+      "address": "0xDfb6a28BC6DC51fed17c27C880F2c66cDd040A3e",
+      "decimals": 6
+    }
+  },
+  "tokens": [
+    {
+      "id": "LGNS",
+      "symbol": "LGNS",
+      "name": "Longinus",
+      "address": "0x4D1D808a081FdAc440703b3765FC61f8028C06B8",
+      "decimals": 9,
+      "color": "#F3C15B",
+      "pool": {
+        "address": "0x32a4586797e3f561f41c0f47ca57ed08d64f3dc0",
+        "quote": "DAI"
+      }
+    },
+    {
+      "id": "AILGNS",
+      "symbol": "AiLGNS",
+      "name": "AiLGNS",
+      "address": "0x256EdB652db43E721EC6A12B6b51b6967D3bb8cB",
+      "decimals": 18,
+      "color": "#5AD1FF",
+      "pool": {
+        "address": "0x0a1cce65d995c6c5100e6f5ba3c388ef34cecaf0",
+        "quote": "DAI"
+      }
+    },
+    {
+      "id": "GLGNS",
+      "symbol": "gLGNS",
+      "name": "Governance LGNS",
+      "address": "0xf140a92C156e76F5A1d3D6f96284b250330F8F4c",
+      "decimals": 18,
+      "color": "#B8A3FF",
+      "pool": {
+        "address": "0x8c4ea5dac01e2e8fb67f50201aa2e10a6949c58d",
+        "quote": "DAI"
+      }
+    },
+    {
+      "id": "FLGNS",
+      "symbol": "fLGNS",
+      "name": "Fun Longinus",
+      "address": "0xffFfBe730E2CdE54D8928D36F547e41DEb66Aaaa",
+      "decimals": 18,
+      "color": "#FF93A8",
+      "pool": {
+        "address": "0xb4d6674f47a93b17588908aa2e7c6cb3dceb046a",
+        "quote": "DAI"
+      }
+    },
+    {
+      "id": "GD",
+      "symbol": "GD",
+      "name": "Gladiator",
+      "address": "0x21b6B0b3FaB224921d3054d187E324a673411B4c",
+      "decimals": 18,
+      "color": "#FFA35F",
+      "pool": {
+        "address": "0x5c4e917a8877a752bdf54b81a6cbd2c6e61da2aa",
+        "quote": "USDT"
+      }
+    },
+    {
+      "id": "RM",
+      "symbol": "RM",
+      "name": "Rome",
+      "address": "0x2e045E1380f5F5b6E7550328910A7377c9FcE59D",
+      "decimals": 9,
+      "color": "#7AE0AA",
+      "pool": {
+        "address": "0x8cbabf4e076baaad295fd32b3249e7f9d812b9c5",
+        "quote": "USDT"
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+name: Deploy Anubis Live to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Refresh the static snapshot every 30 minutes (GitHub Actions cron is UTC;
+    # scheduled runs can be delayed during periods of high load).
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PAGES_BASE_PATH: /${{ github.event.repository.name }}/
+      PAGES_REPO_URL: https://github.com/${{ github.repository }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Refresh DeFiLlama rankings
+        run: node scripts/update-rankings.mjs
+
+      - name: Build static snapshot
+        run: node scripts/build-pages.mjs
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
